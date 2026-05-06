@@ -92,6 +92,21 @@ An SVG (`examples/brand-hero.svg`) that matches the browser rendering — the
 image at the top of this README. The file shrinks from 139 KB (PNG) to
 56 KB (SVG).
 
+## Compare PNG vs SVG side-by-side
+
+The skill produces SVGs that look identical to the PNG you'd get from a
+browser screenshot — but at a fraction of the file size, and crisp at any
+resolution.
+
+| Original PNG | This skill's SVG |
+|:---:|:---:|
+| <img src="examples/brand-hero.png" width="100%" alt="brand-hero PNG"> | <img src="examples/brand-hero.svg" width="100%" alt="brand-hero SVG"> |
+| 139 KB · 1280×640 raster | **56 KB** · vector (any size) |
+
+Both render the same content. The SVG is **60 % smaller** and stays crisp on
+Retina, 4K, and zoomed-in views — try right-clicking the SVG and "Open image
+in new tab", then zoom to 400 %.
+
 ## Setup
 
 ### 1. Install the skill
@@ -161,7 +176,7 @@ Details:
 
 ## License
 
-[Apache License 2.0](LICENSE) — free for commercial use and modification.
+[MIT License](LICENSE) — free for commercial use and modification.
 
 ## Author
 

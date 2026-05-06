@@ -96,6 +96,22 @@ SVG なら、
 
 ---
 
+## PNG と SVG を並べて比較
+
+このスキルが作る SVG は、ブラウザのスクリーンショット PNG と見た目は
+同じで、ファイルサイズが小さく、どんな解像度でも鮮明です。
+
+| 元の PNG | このスキルの SVG |
+|:---:|:---:|
+| <img src="examples/brand-hero.png" width="100%" alt="brand-hero PNG"> | <img src="examples/brand-hero.svg" width="100%" alt="brand-hero SVG"> |
+| 139 KB · 1280×640 ラスター | **56 KB** · ベクター(任意サイズ) |
+
+両方とも同じ内容ですが、SVG は **60% 軽量** で、Retina ・ 4K ・拡大表示でも
+鮮明に表示されます。SVG を右クリック →「画像を新しいタブで開く」→ 400% に
+ズームして確認してみてください。
+
+---
+
 ## 使い方
 
 ### 1. このスキルをインストール
@@ -170,7 +186,7 @@ Variable Font の太さ(ウェイト)の指定が正しく反映されるから�
 
 ## ライセンス
 
-[Apache License 2.0](LICENSE) — 商用利用も改変も自由です。
+[MIT License](LICENSE) — 商用利用も改変も自由です。
 
 ---
 
