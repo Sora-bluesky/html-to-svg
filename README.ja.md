@@ -112,52 +112,117 @@ SVG なら、
 
 ---
 
+## インストール
+
+このスキルは [Claude Code 公式のスキル規約](https://code.claude.com/docs/en/skills)に
+従っています。スコープ(どこで使えるようにしたいか)に合わせて、
+インストール先を選んでください。
+
+| 場所 | パス | 利用範囲 |
+|------|------|---------|
+| **個人用** *(おすすめ)* | `~/.claude/skills/html-to-svg/` | あなたの全プロジェクト |
+| **プロジェクト用** | `<repo>/.claude/skills/html-to-svg/` | そのリポジトリのみ |
+| **プラグイン同梱** | `<plugin>/skills/html-to-svg/` | プラグイン有効時 |
+
+ディレクトリ構造は公式スキル仕様と同じです:
+
+```
+html-to-svg/
+├── SKILL.md                   # 必須 — Claude が読むスキル本体
+├── references/                # 任意 — 必要時のみロードされる詳細
+│   ├── fontkit-vf.md
+│   └── template-script.md
+└── examples/                  # 任意 — 人間用、Claude には読まれない
+    ├── brand-hero.png
+    └── brand-hero.svg
+```
+
+Claude が必要とするのは `SKILL.md` と `references/` だけ。`examples/` は
+リポジトリを見る人のための見本です。
+
+### かんたんインストール(個人用)
+
+シェルに合わせてどちらかを実行してください。
+
+**Windows(PowerShell)**
+```powershell
+git clone https://github.com/Sora-bluesky/html-to-svg "$HOME\.claude\skills\html-to-svg"
+```
+
+**macOS / Linux(bash / zsh)**
+```bash
+git clone https://github.com/Sora-bluesky/html-to-svg ~/.claude/skills/html-to-svg
+```
+
+これだけです。Claude Code は `~/.claude/skills/` を監視していて、新しい
+スキルを **再起動なしで自動認識**します(ただし `~/.claude/skills/`
+ディレクトリ自体を初めて作った場合のみ Claude Code の再起動が必要)。
+
+### ロードされたか確認
+
+Claude Code セッション内で:
+
+```
+スキル一覧を見せて
+```
+
+`html-to-svg` が表示されればOK。`/html-` と入力すると候補にも出ます。
+
+### あとから更新
+
+```bash
+cd ~/.claude/skills/html-to-svg && git pull
+```
+
 ## 使い方
 
-### 1. このスキルをインストール
+3 通りの呼び出し方があります。やりやすい方法でどうぞ。
 
-このリポジトリの `SKILL.md` と `references/` を、自分のマシンの
-以下の場所にコピーしてください。
+### 方法1 — やりたいことを書くだけ
 
-```
-~/.claude/skills/html-to-svg/
-├── SKILL.md
-└── references/
-    ├── fontkit-vf.md
-    └── template-script.md
-```
+Claude Code がスキルの説明文を読んで自動で判断します。次のどれでも OK:
 
-(Windows の場合は `C:\Users\<あなたの名前>\.claude\skills\html-to-svg\`)
+- "preview/brand-hero.html を GitHub で使える SVG にして"
+- "このバナー HTML を SVG化して"
+- "GitHub で崩れない SVG に変換して"
+- "Claude Design からエクスポートしたアセットを SVG にして"
 
-### 2. Claude Code に頼む
+### 方法2 — スラッシュコマンドで直接呼ぶ
+
+Claude Code で `/` を入力して `html-to-svg` を選ぶか、こう打ちます:
 
 ```
-"preview/brand-hero.html を GitHub README で使える SVG にして"
+/html-to-svg preview/brand-hero.html
 ```
 
-または
+スラッシュコマンドは表現に左右されず確実に呼び出せます。
+
+### 方法3 — ファイルパスを参照して頼む
 
 ```
-"このバナー HTML を SVG化して"
+@preview/brand-hero.html これを SVG にして
 ```
 
-Claude Code がスキルを呼び出して、自動で
+### 呼び出した後にやってくれること
+
+どの方法でも、Claude Code は以下のパイプラインを最後まで実行します:
 
 1. HTML と CSS を読む
-2. 必要なツール(fontkit / Playwright)をインストール
-3. SVG を生成する
-4. PNG に変換して、元の画像と並べて見比べる
-5. 問題なければ assets/ フォルダに配置する
+2. フォントファイルを調べて Variable Font の軸を検出
+3. 一時ワークスペースに `fontkit` / `playwright` / `svgo` をインストール(初回のみ)
+4. すべての文字をパス化した SVG を生成
+5. SVG を PNG に戻して、元の画像と並べて見せてくれる
+6. SVGO で minify(だいたい半分くらいになる)
+7. 検証 OK なら `assets/` フォルダに配置
 
-…まで実行します。
-
-### 3. できた SVG を README で使う
+### できた SVG を README で使う
 
 ```markdown
 ![hero](assets/brand-hero.svg)
 ```
 
-これだけ。GitHub でも GitLab でも、ちゃんと表示されます。
+GitHub でも GitLab でも、`<img src="*.svg">` が動く環境ならどこでも表示
+されます。
 
 ---
 

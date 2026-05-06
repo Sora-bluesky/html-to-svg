@@ -107,49 +107,119 @@ Both render the same content. The SVG is **60 % smaller** and stays crisp on
 Retina, 4K, and zoomed-in views — try right-clicking the SVG and "Open image
 in new tab", then zoom to 400 %.
 
-## Setup
+## Installation
 
-### 1. Install the skill
+This skill follows the official [Claude Code skill convention](https://code.claude.com/docs/en/skills).
+Pick the install location that matches the scope you want.
 
-Copy this repository's `SKILL.md` and `references/` directory into:
+| Location | Path | Available in |
+|----------|------|--------------|
+| **Personal** *(recommended)* | `~/.claude/skills/html-to-svg/` | All your projects |
+| **Project** | `<repo>/.claude/skills/html-to-svg/` | One repository only |
+| **Plugin** | `<plugin>/skills/html-to-svg/` | Wherever the plugin is enabled |
 
-```
-~/.claude/skills/html-to-svg/
-├── SKILL.md
-└── references/
-    ├── fontkit-vf.md
-    └── template-script.md
-```
-
-(On Windows: `C:\Users\<your-name>\.claude\skills\html-to-svg\`)
-
-### 2. Ask Claude Code
+The directory layout matches the official skill structure:
 
 ```
-"Convert preview/brand-hero.html into a GitHub-ready SVG"
+html-to-svg/
+├── SKILL.md                   # required — the skill manifest Claude reads
+├── references/                # optional — loaded only when needed
+│   ├── fontkit-vf.md
+│   └── template-script.md
+└── examples/                  # optional — for human reference, not loaded
+    ├── brand-hero.png
+    └── brand-hero.svg
 ```
 
-or
+Only `SKILL.md` and `references/` are required for Claude. `examples/` is just
+for humans browsing the repo.
+
+### Quick install (Personal)
+
+Pick whichever fits your shell:
+
+**Windows (PowerShell)**
+```powershell
+git clone https://github.com/Sora-bluesky/html-to-svg "$HOME\.claude\skills\html-to-svg"
+```
+
+**macOS / Linux (bash / zsh)**
+```bash
+git clone https://github.com/Sora-bluesky/html-to-svg ~/.claude/skills/html-to-svg
+```
+
+That's it. Claude Code watches `~/.claude/skills/` and picks up new skills
+**without a restart** (the only exception is when you create the top-level
+`~/.claude/skills/` directory for the very first time).
+
+### Verify it loaded
+
+In a Claude Code session:
 
 ```
-"Make an SVG from this banner HTML"
+What skills are available?
 ```
 
-Claude Code triggers the skill and runs the entire pipeline:
+You should see `html-to-svg` listed. You can also auto-complete `/html-` and
+the menu will show it.
 
-1. Reads the HTML and CSS
-2. Installs the necessary tools (`fontkit`, `playwright`, `svgo`)
-3. Generates the SVG
-4. Rasterizes it back to PNG and compares it with the original
-5. Drops the verified SVG into your `assets/` folder
+### Update later
 
-### 3. Use the SVG in your README
+```bash
+cd ~/.claude/skills/html-to-svg && git pull
+```
+
+## How to use
+
+The skill is triggered three ways. Pick whatever feels natural.
+
+### Way 1 — Just describe what you want
+
+Claude Code reads the skill's description and decides on its own. Any of these
+work:
+
+- "Convert preview/brand-hero.html into a GitHub-ready SVG"
+- "Make an SVG from this banner HTML"
+- "Turn this HTML into an SVG that won't break on GitHub"
+- "I exported assets from Claude Design — convert them to SVG"
+
+### Way 2 — Invoke the slash command directly
+
+Type `/` in Claude Code and pick `html-to-svg`, or just type:
+
+```
+/html-to-svg preview/brand-hero.html
+```
+
+The slash command always works regardless of phrasing.
+
+### Way 3 — Reference the file by path
+
+Drop a path into the chat and ask for SVG conversion:
+
+```
+@preview/brand-hero.html convert this to SVG
+```
+
+### What happens next
+
+Whichever route you take, Claude Code runs the full pipeline:
+
+1. Reads the HTML and any linked CSS
+2. Inspects font files to detect Variable Font axes
+3. Installs `fontkit`, `playwright`, `svgo` in a temp workspace (first run only)
+4. Generates the SVG with all glyphs as paths
+5. Rasterizes the result back to PNG and shows you both side-by-side
+6. Minifies with SVGO (typically halves the size)
+7. Drops the verified SVG into your `assets/` folder
+
+### Use the SVG in your README
 
 ```markdown
 ![hero](assets/brand-hero.svg)
 ```
 
-That's it. Works on GitHub, GitLab, and anywhere SVG `<img>` is supported.
+Works on GitHub, GitLab, and anywhere `<img src="*.svg">` is supported.
 
 ## Requirements
 
