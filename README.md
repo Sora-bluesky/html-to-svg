@@ -1,105 +1,102 @@
+[English](README.md) | [日本語](README.ja.md)
+
 # html-to-svg
 
-**HTMLで作ったプレビュー画像を、GitHub の README にきれいに表示できる SVG に変換します。**
+**Convert your HTML preview files into clean, ready-to-use SVGs for GitHub READMEs.**
 
-たとえばこういう「タイポグラフィのバナー画像」を、PNG ではなく SVG として
-書き出せます。
+For example, take a typographic banner like this and ship it as an SVG instead
+of a PNG:
 
 ![brand-hero example](examples/brand-hero.svg)
 
-これは Claude Code 用のスキルです。Claude Code に「SVG化して」と頼むと、
-HTML を読んで自動的に SVG を作ってくれるようになります。
+This is a skill for [Claude Code](https://claude.com/code). Once installed,
+you can ask Claude Code to "convert this HTML to SVG" and it will read the
+HTML and generate the SVG automatically.
 
-## こんな人向けです
+## Who is this for?
 
-- **Claude Design で作ったブランド素材を SVG にしたい人**
-  Anthropic の [Claude Design](https://claude.ai) で生成したヒーロー画像・
-  ロゴ・OG 画像などを HTML としてエクスポートしたあと、それを GitHub の
-  README に貼れる SVG に変換したいときに使えます。
-- **無料の HTML→SVG 変換ツールで失敗した人**
-  ネットで見つかる無料 web ツールは、独自フォントを使うと文字が崩れたり、
-  Variable Font(可変フォント)の太さが反映されなかったり、改行位置が
-  ブラウザと合わなかったりします。このスキルはフォントを「図形」として
-  完全に埋め込むので、どんなフォントでも崩れません。
-- **GitHub プロジェクトの README を整えたい個人開発者**
-  PNG だとぼやける、サイズが重い、色を変えにくい、という悩みを SVG で解決。
-- **デザイナーから受け取った HTML プレビューを実装に組み込むエンジニア**
-  ブラウザで見たまんまの SVG が手に入るので、貼るだけで完成します。
+- **People who designed brand assets in Claude Design.**
+  Anthropic's [Claude Design](https://claude.ai) lets you generate hero
+  images, logos, OG images and more, then export them as HTML. This skill
+  turns those HTML files into SVGs you can drop into a GitHub README.
 
----
+- **People who tried free web-based HTML-to-SVG tools and ran into problems.**
+  Most free converters break on custom fonts, ignore Variable Font weight
+  settings, and produce text that wraps in the wrong place. This skill
+  embeds every glyph as a `<path>`, so nothing breaks regardless of which
+  font you use.
 
-## なにが嬉しいの?
+- **Solo developers polishing their GitHub READMEs.**
+  PNGs blur on high-DPI displays, balloon in size, and resist edits. SVGs
+  solve all three.
 
-GitHub の README にバナー画像を貼るとき、ふつうは PNG を使います。
-でも PNG にはこんな弱点があります。
+- **Engineers receiving HTML mockups from designers.**
+  You get an SVG that matches what the designer saw in their browser, ready
+  to paste into your project.
 
-- **画面サイズによってはぼやける**(Retina ディスプレイでも鮮明にしようとするとファイルが重くなる)
-- **色を一箇所だけ変えたいときも作り直し**になる
-- **テキストの編集ができない**(画像に焼き込まれているので)
+## Why does it matter?
 
-SVG なら、
+Banner images in a README are usually PNGs. PNGs have downsides:
 
-- **どんな解像度でも鮮明**(ベクター形式)
-- **ファイルサイズが小さい**(同じ内容なら PNG の半分以下)
-- **テキストやデザインをコードで管理できる**
+- **They blur on some screens.** (Retina displays magnify them, and the
+  file gets heavy if you compensate.)
+- **You have to re-export when one color changes.**
+- **The text is baked in.** No editing.
 
-ただ、HTML から SVG に変換するのは意外と難しくて、ふつうのツールだと
+SVGs are different:
 
-- フォントの太さ(ボールドなど)が再現されない
-- ブラウザで見た時と改行位置がズレる
-- GitHub の SVG 表示で文字が消える
+- **Crisp at any resolution** (vector format)
+- **Smaller files** (often half the PNG size for the same content)
+- **Editable as code** for text, color, and layout
 
-…といった問題があります。このスキルはその全部を解決します。
+Converting HTML to SVG sounds simple, but in practice you hit:
 
----
+- Bold / SemiBold weights don't render correctly
+- Wrap points drift compared to the browser
+- GitHub's SVG sandbox strips your fonts and the text disappears
 
-## なにができるの?
+This skill handles all of that.
 
-| できること | 説明 |
-|----------|------|
-| HTML → SVG 変換 | プレビュー HTML を見て、SVG を作ります |
-| フォントを画像化 | 文字をすべて図形(パス)として埋め込むので、どの環境でもズレません |
-| 太さの再現 | "Variable Font"(可変フォント)の太さ・サイズ最適化を正しく適用します |
-| 改行位置の一致 | ブラウザで見た時と完全に同じ位置で改行されます |
-| 検証つき | 作った SVG を一度 PNG に変換して、元の見た目と並べて目視確認します |
+## What does it do?
 
----
+| Capability | Detail |
+|------------|--------|
+| HTML → SVG conversion | Reads your preview HTML and writes out an SVG. |
+| Font path embedding | Every glyph becomes a `<path>`, so it survives any environment. |
+| Weight & optical sizing | Reproduces Variable Font axes (`wght`, `opsz`) accurately. |
+| Wrap parity | Line breaks match what the browser produces, character for character. |
+| Visual verification | Rasterizes the SVG back to PNG and shows it next to the original for diffing. |
 
-## 例:こんな感じで動きます
+## Example
 
-### 元の HTML(brand-hero.html)
+### The source HTML (`brand-hero.html`)
 
-ブラウザで見るとこんな感じのデザインがあるとします。
+A typographic banner like this:
 
 ```html
 <div class="hero">
   <div class="eyebrow">winsmux · v0.24.5 · apache 2.0</div>
   <h1 class="title">Governance for<br>AI agents <span class="em">on Windows.</span></h1>
-  <p class="sub">Permissions, approval workflows, and audit logging...</p>
-  <div class="meta">
-    <span><strong>Read Guard</strong></span>
-    ...
-  </div>
+  <p class="sub">Permissions, approval workflows, and audit logging…</p>
+  ...
 </div>
 ```
 
-### Claude Code に頼む
+### What you ask Claude Code
 
-> "preview/brand-hero.html を SVG にして"
+> "Convert preview/brand-hero.html into an SVG"
 
-### 出てくる SVG
+### What you get
 
-`examples/brand-hero.svg` のように、ブラウザで見たままの SVG が
-できます(上の画像がまさにそれ)。サイズも 139 KB → 56 KB に縮みます。
+An SVG (`examples/brand-hero.svg`) that matches the browser rendering — the
+image at the top of this README. The file shrinks from 139 KB (PNG) to
+56 KB (SVG).
 
----
+## Setup
 
-## 使い方
+### 1. Install the skill
 
-### 1. このスキルをインストール
-
-このリポジトリの `SKILL.md` と `references/` を、自分のマシンの
-以下の場所にコピーしてください。
+Copy this repository's `SKILL.md` and `references/` directory into:
 
 ```
 ~/.claude/skills/html-to-svg/
@@ -109,69 +106,63 @@ SVG なら、
     └── template-script.md
 ```
 
-(Windows の場合は `C:\Users\<あなたの名前>\.claude\skills\html-to-svg\`)
+(On Windows: `C:\Users\<your-name>\.claude\skills\html-to-svg\`)
 
-### 2. Claude Code に頼む
-
-```
-"preview/brand-hero.html を GitHub README で使える SVG にして"
-```
-
-または
+### 2. Ask Claude Code
 
 ```
-"このバナー HTML を SVG化して"
+"Convert preview/brand-hero.html into a GitHub-ready SVG"
 ```
 
-Claude Code がスキルを呼び出して、自動で
+or
 
-1. HTML と CSS を読む
-2. 必要なツール(fontkit / Playwright)をインストール
-3. SVG を生成する
-4. PNG に変換して、元の画像と並べて見比べる
-5. 問題なければ assets/ フォルダに配置する
+```
+"Make an SVG from this banner HTML"
+```
 
-…まで実行します。
+Claude Code triggers the skill and runs the entire pipeline:
 
-### 3. できた SVG を README で使う
+1. Reads the HTML and CSS
+2. Installs the necessary tools (`fontkit`, `playwright`, `svgo`)
+3. Generates the SVG
+4. Rasterizes it back to PNG and compares it with the original
+5. Drops the verified SVG into your `assets/` folder
+
+### 3. Use the SVG in your README
 
 ```markdown
 ![hero](assets/brand-hero.svg)
 ```
 
-これだけ。GitHub でも GitLab でも、ちゃんと表示されます。
+That's it. Works on GitHub, GitLab, and anywhere SVG `<img>` is supported.
 
----
+## Requirements
 
-## 動作環境
-
-- Windows / macOS / Linux(どれでも動きます)
-- Node.js(npm が入っていれば OK)
+- Windows, macOS, or Linux (all three work)
+- Node.js (with `npm`)
 - Claude Code
 
-スキル実行時に必要な npm パッケージ(`fontkit`, `svgo`, `playwright`)は
-スキル自身が自動でインストールします。
+The npm packages (`fontkit`, `svgo`, `playwright`) are installed
+automatically on first run.
 
----
+## How it works (for the technically curious)
 
-## 仕組み(技術詳細を知りたい人向け)
+Under the hood the skill uses [`fontkit`](https://github.com/foliojs/fontkit)
+for font handling. `fontkit` was chosen over the more popular `opentype.js`
+because `fontkit` actually applies Variable Font weight (`wght`) and optical
+sizing (`opsz`) settings correctly. `opentype.js` silently ignores them and
+returns the default-instance glyph paths.
 
-裏側では `fontkit` というライブラリを使ってフォントを処理しています。
-広く使われている `opentype.js` ではなく `fontkit` を選んだ理由は、
-Variable Font の太さ(ウェイト)の指定が正しく反映されるからです。
+Details:
+- [`references/fontkit-vf.md`](references/fontkit-vf.md) — why fontkit, with
+  proof-of-failure code for opentype.js
+- [`references/template-script.md`](references/template-script.md) — full
+  reference scripts for generation, rasterization, and minification
 
-詳しくは [`references/fontkit-vf.md`](references/fontkit-vf.md) と
-[`references/template-script.md`](references/template-script.md) に
-書いてあります。
+## License
 
----
+[Apache License 2.0](LICENSE) — free for commercial use and modification.
 
-## ライセンス
-
-[Apache License 2.0](LICENSE) — 商用利用も改変も自由です。
-
----
-
-## 作者
+## Author
 
 Sora ([@sora_biz](https://x.com/sora_biz))
